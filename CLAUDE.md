@@ -120,7 +120,7 @@ Pipeline triggers on `push` and `tag` only — PRs do not run CI. Per push the a
 1. `web build` → `web e2e` → `build store` (npm + Go) — Go binary embeds `web/dist/` via `web/embed.go`, so the SPA ships inside the binary
 2. `docker` — builds and pushes `syncloud/store:<branch>-<build>` and `syncloud/store:<branch>` to Docker Hub
 3. `deploy uat` — every branch push, ssh to UAT, swap container
-4. `deploy prod` — only on push to `stable`, ssh to prod, swap container
+4. `deploy prod` — only on push to `master`, ssh to prod, swap container
 
 The deploy script (inlined in `.drone.jsonnet → deployStep`) is idempotent:
 - `apt install docker.io` if missing

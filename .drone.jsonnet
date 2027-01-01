@@ -167,7 +167,7 @@ local build(arch) = {
                     password: { from_secret: "DOCKER_PASSWORD" },
                     tags: ["latest"],
                 },
-                when: { event: ["push"], branch: ["stable"] },
+                when: { event: ["push"], branch: ["master"] },
             },
             {
                 name: "web e2e",
@@ -217,7 +217,7 @@ local build(arch) = {
                     "./ci/deploy-run.sh prod " + image_tag,
                     "./build/bin/deploy-verify -test.v -test.failfast",
                 ],
-                when: { event: ["push"], branch: ["stable"] },
+                when: { event: ["push"], branch: ["master"] },
             },
         ] else []) + [
             {
